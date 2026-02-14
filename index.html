@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Valentine ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff5f9e, #ff2e63);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+  color: white;
+  text-align: center;
+}
+.card {
+  background: rgba(0,0,0,0.3);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(0,0,0,0.4);
+  animation: pop 2s ease-in-out infinite alternate;
+}
+@keyframes pop {
+  from { transform: scale(1); }
+  to { transform: scale(1.05); }
+}
+h1 { font-size: 2.5rem; }
+p { font-size: 1.2rem; }
+
+.heart {
+  position: absolute;
+  color: pink;
+  font-size: 20px;
+  animation: fall 6s linear infinite;
+}
+@keyframes fall {
+  from { transform: translateY(-10vh); opacity: 1; }
+  to { transform: translateY(110vh); opacity: 0; }
+}
+button {
+  padding: 10px 20px;
+  border: none;
+  background: #ff2e63;
+  color: white;
+  font-size: 1rem;
+  border-radius: 10px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mp3">
+</audio>
+
+<div class="card">
+  <h1>❤️ Happy Valentine’s Day ❤️</h1>
+  <p>
+    My love,  
+    Tum meri life ka sabse beautiful part ho 💕  
+    Main tumhare bina incomplete hoon.  
+    Aaj ka din sirf tumhara hai 💌
+  </p>
+  <p><b>— From your Programmer 💻❤️</b></p>
+  <button onclick="playMusic()">Play Music 🎵</button>
+</div>
+
+<script>
+function playMusic() {
+  document.getElementById("bgMusic").play();
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 30 + 10 + "px";
+  heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
